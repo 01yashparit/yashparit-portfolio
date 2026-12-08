@@ -1,0 +1,187 @@
+@use "../styles/tokens" as tokens;
+@use "../styles/layout";
+
+:root {
+  color-scheme: dark;
+  background: tokens.$color-bg;
+  color: tokens.$color-text;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --color-bg: #{tokens.$color-bg};
+  --color-surface: #{tokens.$color-surface};
+  --color-text: #{tokens.$color-text};
+  --color-muted: #{tokens.$color-muted};
+  --color-accent: #{tokens.$color-accent};
+  --color-border: #{tokens.$color-border};
+  --color-accent-foreground: #{tokens.$color-bg};
+
+  --font-sans: var(--font-manrope), Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace,
+    "SFMono-Regular", Consolas, monospace;
+
+  --font-size-xs: #{tokens.$font-size-xs};
+  --font-size-sm: #{tokens.$font-size-sm};
+  --font-size-base: #{tokens.$font-size-base};
+  --font-size-lg: #{tokens.$font-size-lg};
+  --font-size-xl: #{tokens.$font-size-xl};
+  --font-size-2xl: #{tokens.$font-size-2xl};
+  --font-size-3xl: #{tokens.$font-size-3xl};
+  --font-size-display: #{tokens.$font-size-display};
+
+  --font-weight-regular: #{tokens.$font-weight-regular};
+  --font-weight-medium: #{tokens.$font-weight-medium};
+  --font-weight-semibold: #{tokens.$font-weight-semibold};
+  --font-weight-bold: #{tokens.$font-weight-bold};
+
+  --space-1: #{tokens.$space-1};
+  --space-2: #{tokens.$space-2};
+  --space-3: #{tokens.$space-3};
+  --space-4: #{tokens.$space-4};
+  --space-6: #{tokens.$space-6};
+  --space-8: #{tokens.$space-8};
+  --space-12: #{tokens.$space-12};
+  --space-16: #{tokens.$space-16};
+  --space-24: #{tokens.$space-24};
+
+  --container-wide: #{tokens.$container-wide};
+  --container-reading: #{tokens.$container-reading};
+  --page-gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-space: clamp(5rem, 9vw, 8rem);
+
+  --radius-sm: #{tokens.$radius-sm};
+  --radius-md: #{tokens.$radius-md};
+  --radius-lg: #{tokens.$radius-lg};
+  --radius-pill: #{tokens.$radius-pill};
+
+  --shadow-subtle: #{tokens.$shadow-subtle};
+
+  --duration-fast: #{tokens.$duration-fast};
+  --duration-normal: #{tokens.$duration-normal};
+  --easing-standard: #{tokens.$easing-standard};
+
+  --z-base: #{tokens.$z-base};
+  --z-sticky: #{tokens.$z-sticky};
+  --z-overlay: #{tokens.$z-overlay};
+  --z-dialog: #{tokens.$z-dialog};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--duration-fast) var(--easing-standard),
+    text-decoration-color var(--duration-fast) var(--easing-standard);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: var(--z-overlay);
+  top: var(--space-4);
+  left: var(--space-4);
+  transform: translateY(calc(-100% - var(--space-4)));
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--font-weight-semibold);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

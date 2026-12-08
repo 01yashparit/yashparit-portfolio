@@ -1,0 +1,27 @@
+@use "./tokens" as tokens;
+
+.layout-grid {
+  display: grid;
+  gap: var(--grid-gap, var(--space-6));
+}
+
+.layout-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.layout-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: tokens.$breakpoint-tablet) {
+  .layout-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: tokens.$breakpoint-mobile) {
+  .layout-grid--two,
+  .layout-grid--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

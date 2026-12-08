@@ -1,0 +1,12 @@
+.container {
+  width: calc(100% - var(--page-gutter) - var(--page-gutter));
+  margin-inline: auto;
+}
+
+.wide {
+  max-width: var(--container-wide);
+}
+
+.reading {
+  max-width: var(--container-reading);
+}

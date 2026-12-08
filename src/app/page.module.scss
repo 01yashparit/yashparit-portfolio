@@ -1,0 +1,22 @@
+.home {
+  display: grid;
+  align-items: center;
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+  padding-block: var(--space-12);
+
+  h1 {
+    max-width: 14ch;
+    font-size: var(--font-size-display);
+  }
+
+  p {
+    max-width: 48ch;
+    color: var(--color-muted);
+    font-size: clamp(var(--font-size-base), 2vw, var(--font-size-lg));
+  }
+}

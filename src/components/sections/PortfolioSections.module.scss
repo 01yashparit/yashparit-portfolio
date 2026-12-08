@@ -1,0 +1,659 @@
+.section {
+  padding-block: var(--section-space);
+  scroll-margin-top: 6rem;
+}
+
+.surfaceSection {
+  border-block: 1px solid rgb(48 50 54 / 0.7);
+  background: var(--color-surface);
+}
+
+.aboutLayout,
+.achievementLayout {
+  display: grid;
+  align-items: start;
+  gap: clamp(2.5rem, 8vw, 8rem);
+  grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.15fr);
+}
+
+.aboutCopy {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 44rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.aboutLead {
+  color: var(--color-text);
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.035em;
+  line-height: 1.5;
+}
+
+.focusLine {
+  display: grid;
+  gap: 0.5rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.monoLabel,
+.recordIndex,
+.recordPeriod,
+.experienceKind,
+.projectNumber {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.educationList,
+.experienceList {
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.educationItem,
+.experienceItem {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  border-top: 1px solid var(--color-border);
+  padding: 1.65rem 0;
+}
+
+.educationItem:last-child,
+.experienceItem:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recordIndex {
+  padding-top: 0.2rem;
+}
+
+.recordMain h3 {
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  letter-spacing: -0.035em;
+  line-height: 1.45;
+}
+
+.recordMain p {
+  margin-top: 0.45rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.recordPeriod {
+  padding-top: 0.35rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.projectCard {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: rgb(16 17 19 / 0.55);
+}
+
+.featuredProject {
+  display: grid;
+  align-items: stretch;
+  gap: 0;
+  grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.15fr);
+  margin-top: 3rem;
+}
+
+.projectArtwork {
+  position: relative;
+  display: flex;
+  min-height: 18rem;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border);
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(167 243 107 / 0.1), transparent 34%),
+    linear-gradient(145deg, #1d2022 0%, #131416 68%);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.projectImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 18rem;
+  object-fit: cover;
+}
+
+.featuredProject .projectArtwork {
+  min-height: 100%;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 0;
+}
+
+.artworkTop {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.artworkCore {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(100%, 22rem);
+  gap: 0.7rem;
+  margin-block: 2.5rem;
+  color: var(--color-text);
+  font-size: clamp(1.2rem, 2.3vw, 2rem);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.05em;
+  line-height: 1.3;
+}
+
+.artworkRule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  opacity: 0.6;
+}
+
+.artworkOrb {
+  position: absolute;
+  right: -2rem;
+  bottom: -6rem;
+  width: 14rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(167 243 107 / 0.28);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5rem rgb(167 243 107 / 0.025),
+    0 0 0 3rem rgb(167 243 107 / 0.02);
+}
+
+.projectContent {
+  padding: clamp(1.25rem, 3.2vw, 2.5rem);
+}
+
+.projectMeta {
+  display: flex;
+  min-height: 1.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.projectNumber {
+  color: var(--color-muted);
+}
+
+.projectCategory {
+  margin-top: 1.4rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.projectContent h3 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  letter-spacing: -0.055em;
+}
+
+.projectFullTitle {
+  margin-top: 0.55rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.projectDescription {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.outcomesHeading {
+  margin-top: 1.5rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.outcomes {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.5rem 0 0;
+  padding: 1.2rem 0;
+  border-block: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.outcomes li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.outcomes strong {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  font-weight: var(--font-weight-medium);
+}
+
+.outcomes span {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.technologyList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technologyList li {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  line-height: 1.4;
+  padding: 0.4rem 0.65rem;
+}
+
+.projectLinks {
+  margin-top: 1.35rem;
+}
+
+.projectLinks a,
+.certificate a {
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.projectLinks a:hover,
+.certificate a:hover {
+  color: var(--color-accent);
+}
+
+.projectGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.projectGrid .projectArtwork {
+  min-height: 12rem;
+}
+
+.projectGrid .projectContent {
+  padding: 1.35rem;
+}
+
+.projectGrid .projectContent h3 {
+  font-size: 1.35rem;
+}
+
+.projectGrid .projectDescription {
+  min-height: 5rem;
+  font-size: 0.84rem;
+}
+
+.projectGrid .projectCategory {
+  margin-top: 1rem;
+  font-size: 0.62rem;
+}
+
+.visualNote {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.skillGrid {
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.skillGroup {
+  min-height: 12rem;
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.5rem 1.25rem 1.5rem 0;
+}
+
+.skillGroup:not(:nth-child(3n)) {
+  border-right: 1px solid var(--color-border);
+}
+
+.skillGroup:nth-child(3n + 2),
+.skillGroup:nth-child(3n + 3) {
+  padding-left: 1.5rem;
+}
+
+.skillGroup h3 {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+.skillGroup ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skillGroup li {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.experienceList {
+  margin-top: 2rem;
+}
+
+.experienceItem {
+  grid-template-columns: minmax(7rem, 0.3fr) minmax(0, 1fr) auto;
+}
+
+.experienceKind {
+  padding-top: 0.35rem;
+}
+
+.experienceItem .recordMain h3 {
+  font-size: 1.15rem;
+}
+
+.achievementLayout {
+  align-items: center;
+}
+
+.achievementList {
+  border-top: 1px solid var(--color-border);
+}
+
+.achievement {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+}
+
+.achievementMarker {
+  display: grid;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+.achievement h3 {
+  margin-top: 0.65rem;
+  font-size: 1.5rem;
+}
+
+.achievementOrg {
+  margin-top: 0.3rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.achievementDescription {
+  margin-top: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.83rem;
+  line-height: 1.7;
+}
+
+.emptyState {
+  border-top: 1px solid var(--color-border);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.certificateGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin-top: 2rem;
+}
+
+.certificate {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.certificate h3 {
+  font-size: 1.15rem;
+}
+
+.certificateImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.certificate p {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.contactSection {
+  padding-bottom: clamp(5rem, 10vw, 9rem);
+}
+
+.contactPanel {
+  display: grid;
+  align-items: end;
+  gap: 3rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.8fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 0% 100%, rgb(167 243 107 / 0.075), transparent 40%),
+    var(--color-surface);
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.contactLinks {
+  display: grid;
+  border-top: 1px solid var(--color-border);
+}
+
+.contactLink {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.contactLink > span:first-child {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.contactLink strong {
+  font-size: 0.92rem;
+}
+
+.contactLink small {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 64rem) {
+  .projectGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projectGrid .projectCard:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .contactPanel {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.8fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .aboutLayout,
+  .achievementLayout,
+  .contactPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featuredProject {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featuredProject .projectArtwork {
+    min-height: 17rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .featuredProject .projectImage {
+    min-height: 14rem;
+  }
+
+  .projectGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projectGrid .projectCard:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .projectGrid .projectArtwork {
+    min-height: 14rem;
+  }
+
+  .projectGrid .projectDescription {
+    min-height: 0;
+  }
+
+  .skillGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skillGroup:not(:nth-child(3n)) {
+    border-right: 0;
+  }
+
+  .skillGroup:nth-child(3n + 2),
+  .skillGroup:nth-child(3n + 3) {
+    padding-left: 0;
+  }
+
+  .skillGroup:nth-child(odd) {
+    border-right: 1px solid var(--color-border);
+    padding-right: 1rem;
+  }
+
+  .skillGroup:nth-child(even) {
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .educationItem {
+    gap: 0.5rem 0.9rem;
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+  }
+
+  .educationItem .recordPeriod {
+    grid-column: 2;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .experienceItem {
+    gap: 0.5rem 0.9rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .experienceKind {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .experienceItem .recordPeriod {
+    grid-column: 1 / -1;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .outcomes {
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .outcomes li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .skillGroup {
+    min-height: 11rem;
+  }
+
+  .contactPanel {
+    gap: 2rem;
+    padding: 1.25rem;
+  }
+}

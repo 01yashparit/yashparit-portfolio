@@ -1,0 +1,26 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next
+/out
+/build
+/Docs
+# Environment files
+.env*
+!.env.example
+
+# TypeScript
+*.tsbuildinfo
+/next-env.d.ts
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor and operating-system files
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

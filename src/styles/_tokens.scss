@@ -1,0 +1,54 @@
+$color-bg: #101113;
+$color-surface: #17191c;
+$color-text: #f4f4f2;
+$color-muted: #a1a4a8;
+$color-accent: #a7f36b;
+$color-border: #303236;
+
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 2rem;
+$font-size-display: clamp(3rem, 8vw, 6.5rem);
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-12: 3rem;
+$space-16: 4rem;
+$space-24: 6rem;
+
+$container-wide: 80rem;
+$container-reading: 52rem;
+
+$radius-sm: 0.4rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$radius-pill: 999px;
+
+$shadow-subtle: 0 1rem 2.5rem rgb(0 0 0 / 0.2);
+
+$duration-fast: 140ms;
+$duration-normal: 220ms;
+$easing-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+$z-base: 0;
+$z-sticky: 20;
+$z-overlay: 40;
+$z-dialog: 50;
+
+$breakpoint-mobile: 30rem;
+$breakpoint-tablet: 48rem;
+$breakpoint-desktop: 64rem;
+$breakpoint-wide: 90rem;

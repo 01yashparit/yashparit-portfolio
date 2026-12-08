@@ -1,0 +1,234 @@
+.hero {
+  display: flex;
+  min-height: min(48rem, calc(100svh - 5rem));
+  align-items: center;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.container {
+  display: grid;
+  align-items: center;
+  gap: clamp(3rem, 8vw, 8rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow,
+.visualTopline,
+.visualCaption {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.statusMark {
+  width: 0.45rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.copy h1 {
+  max-width: 12ch;
+  font-size: clamp(3.35rem, 7.6vw, 7.15rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.085em;
+  line-height: 0.98;
+}
+
+.copy h1 span {
+  color: var(--color-muted);
+}
+
+.positioning {
+  max-width: 37rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-text);
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+.introduction {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: 2rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.primaryAction {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  padding: 0.7rem 1.2rem;
+}
+
+.primaryAction:hover {
+  color: var(--color-bg);
+  filter: brightness(1.06);
+}
+
+.secondaryAction {
+  color: var(--color-text);
+}
+
+.secondaryAction:hover {
+  color: var(--color-accent);
+}
+
+.socialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.3rem;
+  margin: clamp(2.2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLinks a {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.socialLinks a:hover {
+  color: var(--color-accent);
+}
+
+.visual {
+  position: relative;
+  width: min(100%, 28rem);
+  justify-self: end;
+}
+
+.visualTopline,
+.visualCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.visualTopline {
+  margin-bottom: 0.8rem;
+}
+
+.logoFrame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  padding: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.logoFrame::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid rgb(167 243 107 / 0.16);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.logoFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius-lg) - 0.35rem);
+}
+
+.visualCaption {
+  margin-top: 0.8rem;
+  font-size: 0.6rem;
+}
+
+.visualIndex {
+  position: absolute;
+  z-index: -1;
+  right: -1.6rem;
+  bottom: -3.2rem;
+  color: rgb(244 244 242 / 0.035);
+  font-size: clamp(7rem, 15vw, 13rem);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.1em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 54rem) {
+  .hero {
+    min-height: auto;
+    padding-block: 4.5rem 5rem;
+  }
+
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .visual {
+    width: min(100%, 23rem);
+    justify-self: start;
+  }
+
+  .visualIndex {
+    right: -0.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero {
+    padding-block: 3.5rem 4rem;
+  }
+
+  .copy h1 {
+    font-size: clamp(3.1rem, 15vw, 4.5rem);
+  }
+
+  .eyebrow {
+    font-size: 0.6rem;
+  }
+
+  .visualCaption {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+}
